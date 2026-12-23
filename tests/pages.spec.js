@@ -11,8 +11,14 @@ test('the home page links to the privacy notice', async ({ page }) => {
   await expect(page.locator('footer a[href*="/privacy"]')).toHaveCount(1);
 });
 
+test('the name in the footer leads somewhere', async ({ page }) => {
+  await openSite(page, '/');
+  const target = await page.locator('footer a', { hasText: 'Yug Rane' }).getAttribute('href');
+  await expect(page.locator(target)).toHaveCount(1);
+});
+
 test('the privacy notice covers what the site does', async ({ page }) => {
   await openSite(page, '/privacy/');
   const notice = page.locator('body');
-  for (const words of ['12 months', 'Cloudflare', 'yug@caffncode.com']) await expect(notice).toContainText(words);
+  for (const words of ['12 months', 'IP address each message', 'Cloudflare', 'yug@caffncode.com']) await expect(notice).toContainText(words);
 });
