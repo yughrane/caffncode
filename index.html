@@ -9,9 +9,7 @@
 
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/fonts.css"/>
 
   <!-- Site CSS after fonts -->
   <link rel="stylesheet" href="css/style.css" />
@@ -28,6 +26,7 @@
       <textarea name="message" placeholder="Your message..." rows="5" required style="padding:0.75rem;border:2px solid #c87941;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:0.9rem;resize:vertical"></textarea>
       <input type="hidden" name="_subject" value="New contact message from caffncode.com">
       <input type="hidden" name="_captcha" value="false">
+      <p style="margin:0;font-size:0.72rem;line-height:1.5;color:#6b4226">We use your name and email only to reply to you, and delete them after 12 months. <a href="https://caffncode.com/privacy" target="_blank" rel="noopener" style="color:#8a4f1d">Privacy notice</a></p>
       <div style="display:flex;gap:1rem">
         <button type="submit" style="flex:1;padding:0.75rem;background:#2c1a0e;color:#fdf6f0;border:none;cursor:pointer;font-weight:700;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-size:0.78rem">Send</button>
         <button type="button" onclick="closeContactForm()" style="flex:1;padding:0.75rem;background:transparent;border:2px solid #2c1a0e;color:#2c1a0e;cursor:pointer;font-weight:700;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-size:0.78rem">Cancel</button>
@@ -44,6 +43,7 @@
       <input type="email" name="email" placeholder="Your email" required style="padding:0.75rem;border:2px solid #c87941;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:0.9rem">
       <input type="text" name="title" placeholder="Bug title" required style="padding:0.75rem;border:2px solid #c87941;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:0.9rem">
       <textarea name="description" placeholder="Describe the bug..." rows="5" required style="padding:0.75rem;border:2px solid #c87941;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:0.9rem;resize:vertical"></textarea>
+      <p style="margin:0;font-size:0.72rem;line-height:1.5;color:#6b4226">We use your email only to follow up on this bug, and delete it after 12 months. <a href="https://caffncode.com/privacy" target="_blank" rel="noopener" style="color:#8a4f1d">Privacy notice</a></p>
       <div style="display:flex;gap:1rem">
         <button type="submit" style="flex:1;padding:0.75rem;background:#2c1a0e;color:#fdf6f0;border:none;cursor:pointer;font-weight:700;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-size:0.78rem">Report</button>
         <button type="button" onclick="closeBugReport()" style="flex:1;padding:0.75rem;background:transparent;border:2px solid #2c1a0e;color:#2c1a0e;cursor:pointer;font-weight:700;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-size:0.78rem">Cancel</button>
@@ -381,7 +381,7 @@ document.getElementById('bug-report-modal').addEventListener('click',(e)=>{if(e.
 
   <!-- FOOTER -->
   <footer>
-  <p>© 2026 CaffnCode · Designed &amp; developed by <a href="#">Yug Rane</a></p>
+  <p>© 2026 CaffnCode · Designed &amp; developed by <a href="#">Yug Rane</a> · <a href="/privacy">Privacy</a></p>
 </footer>
 
   <script>
