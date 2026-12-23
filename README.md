@@ -15,7 +15,8 @@ caffncode/
 ├── css/
 │   └── style.css       # Styles & themes
 ├── photo.jpg           # Hero photo
-├── projects/           # Projects directory (AccessRide, ClipDrop, etc.)
+├── fonts/              # Self-hosted fonts
+├── privacy/            # Privacy page
 └── README.md           # Documentation
 ```
 
@@ -36,9 +37,8 @@ caffncode/
 ```
 
 ### 2. Open locally
-Simply open `index.html` in your browser. You need an **internet connection** for fonts to load from Google Fonts.
+Use a local server, because the fonts load from an absolute path.
 
-Or run a local server for best results:
 ```bash
 # Using Node.js
 npx serve .
@@ -100,11 +100,11 @@ All colours are CSS variables at the top of `style.css`:
 
 | Font | Used for | Source |
 |---|---|---|
-| **Inter Tight** (900 Black) | All headings - "Hey, I'm", section titles, nav logo | Google Fonts |
-| **Instrument Serif** (italic 400) | "Yug Rane" name accent | Google Fonts |
+| **Inter Tight** (900 Black) | All headings - "Hey, I'm", section titles, nav logo | `fonts/` |
+| **Instrument Serif** (italic 400) | "Yug Rane" name accent | `fonts/` |
 | **Helvetica Neue** (system) | Body text, tagline, uppercase labels, badges, buttons | System |
 
-Fonts load via `@import` at the top of `style.css` and `<link>` in `index.html`.
+Fonts load from `fonts/fonts.css`, linked in `index.html`.
 
 ---
 
