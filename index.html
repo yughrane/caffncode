@@ -8,7 +8,9 @@
   <title>Yug Rane · CaffnCode </title>
 
 
-  <!-- Fonts -->
+  <!-- Fonts (preloaded so they don't swap in halfway through the hero animation) -->
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="/fonts/fonts.css"/>
 
   <!-- Site CSS after fonts -->
@@ -201,7 +203,7 @@ document.getElementById('bug-report-modal').addEventListener('click',(e)=>{if(e.
       <!-- RIGHT: photo -->
       <div class="hero-photo-wrap reveal reveal--right">
         <div class="hero-photo-frame">
-          <img src="https://assets.caffncode.com/photo.jpg" alt="Yug Rane" class="hero-photo" />
+          <img src="/img/yug-840.jpg" srcset="/img/yug-840.jpg 840w, /img/yug-1260.jpg 1260w" sizes="420px" width="840" height="1190" alt="Yug Rane" class="hero-photo" />
           <div class="hero-photo-tag">yug rane ☕</div>
         </div>
         <div class="hero-photo-deco">caffncode</div>
@@ -424,8 +426,18 @@ document.getElementById('bug-report-modal').addEventListener('click',(e)=>{if(e.
       });
     }, observerOpts);
 
-    document.querySelectorAll('.reveal, .reveal-words, .reveal-line, .badge-shelf').forEach(el => {
-      revealObserver.observe(el);
+    // Wait briefly for the hero's fonts and photo, so they don't swap in or decode mid-animation
+    const heroPhoto = document.querySelector('.hero-photo');
+    const heroReady = Promise.allSettled([
+      document.fonts.load('900 1em "Inter Tight"'),
+      document.fonts.load('italic 400 1em "Instrument Serif"'),
+      heroPhoto.decode()
+    ]);
+    const heroTimeout = new Promise(resolve => setTimeout(resolve, 800));
+    Promise.race([heroReady, heroTimeout]).then(() => {
+      document.querySelectorAll('.reveal, .reveal-words, .reveal-line, .badge-shelf').forEach(el => {
+        revealObserver.observe(el);
+      });
     });
 
     // Stagger grids - observe the grid, trigger children
