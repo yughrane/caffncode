@@ -22,3 +22,12 @@ test('the privacy notice covers what the site does', async ({ page }) => {
   const notice = page.locator('body');
   for (const words of ['12 months', 'IP address each message', 'Cloudflare', 'yug@caffncode.com']) await expect(notice).toContainText(words);
 });
+
+for (const path of ['/', '/privacy/']) {
+  test(`${path} credits CaffnCode in the footer`, async ({ page }) => {
+    await openSite(page, path);
+    const credit = page.locator('footer .cc-credit');
+    await expect(credit).toHaveAttribute('aria-label', 'Designed by caffncode.com');
+    await expect(credit).toHaveAttribute('href', 'https://caffncode.com');
+  });
+}
