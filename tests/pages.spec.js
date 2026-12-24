@@ -12,6 +12,13 @@ test('the home page links to the privacy notice', async ({ page }) => {
   await expect(page.locator('footer a[href*="/privacy"]')).toHaveCount(1);
 });
 
+test('the home page lists Aurevia Gifts and links to the store', async ({ page }) => {
+  await openSite(page, '/');
+  const card = page.locator('a.project-card', { hasText: 'Aurevia Gifts' });
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('href', 'https://aureviagifts.store');
+});
+
 test('the name in the footer leads somewhere', async ({ page }) => {
   await openSite(page, '/');
   const target = await page.locator('footer a', { hasText: 'Yug Rane' }).getAttribute('href');
