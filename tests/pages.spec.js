@@ -4,6 +4,7 @@ import { openSite } from './site.js';
 
 testPage('/');
 testPage('/privacy/');
+testPage('/privacy/team/');
 testForms('/', ['contact', 'bug']);
 
 test('the home page links to the privacy notice', async ({ page }) => {
@@ -23,7 +24,15 @@ test('the privacy notice covers what the site does', async ({ page }) => {
   for (const words of ['12 months', 'IP address each message', 'Cloudflare', 'yug@caffncode.com']) await expect(notice).toContainText(words);
 });
 
-for (const path of ['/', '/privacy/']) {
+test('team members have their own notice', async ({ page }) => {
+  await openSite(page, '/privacy/');
+  await expect(page.locator('main a[href="/privacy/team"]')).toHaveCount(1);
+  await openSite(page, '/privacy/team/');
+  const notice = page.locator('main');
+  for (const words of ['whether each person', 'IP address', 'locked screen', 'up to a year', 'Admins can see', 'yug@caffncode.com']) await expect(notice).toContainText(words);
+});
+
+for (const path of ['/', '/privacy/', '/privacy/team/']) {
   test(`${path} credits CaffnCode in the footer`, async ({ page }) => {
     await openSite(page, path);
     const credit = page.locator('footer .cc-credit');
