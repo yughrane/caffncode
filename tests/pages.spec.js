@@ -48,3 +48,14 @@ for (const path of ['/', '/privacy/', '/privacy/team/']) {
     await expect(credit).toHaveAttribute('referrerpolicy', 'origin'); // the page checks which site was clicked
   });
 }
+
+test('the hero photo keeps its desktop shape on phones', async ({ page }) => {
+  await openSite(page, '/');
+  const shape = () => page.locator('.hero-photo-frame').evaluate((el) => el.offsetWidth / el.offsetHeight);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktop = await shape();
+  for (const width of [320, 390, 440, 700]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(Math.abs(await shape() - desktop)).toBeLessThan(0.01);
+  }
+});
