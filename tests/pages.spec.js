@@ -12,7 +12,7 @@ test('the home page links to the privacy notice', async ({ page }) => {
   await expect(page.locator('footer a[href*="/privacy"]')).toHaveCount(1);
 });
 
-for (const [name, address] of [['Aurevia Gifts', 'https://aureviagifts.store'], ['DocDrip', 'https://docdrip.caffncode.com']]) {
+for (const [name, address] of [['Aurevia Gifts', 'https://aureviagifts.store'], ['DocDrip', 'https://docdrip.caffncode.com'], ['PicBrew', 'https://picbrew.caffncode.com']]) {
   test(`the home page lists ${name} and links to it`, async ({ page }) => {
     await openSite(page, '/');
     const card = page.locator('a.project-card', { hasText: name });
