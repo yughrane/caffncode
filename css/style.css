@@ -857,8 +857,11 @@ footer p a:hover {
     justify-content: center;
   }
 
+  /* Same shape as the 420 x 520 desktop frame */
   .hero-photo-frame {
-    width: 220px;
+    width: min(320px, 100%);
+    height: auto;
+    aspect-ratio: 420 / 520;
   }
 
   .hero-photo-deco {
